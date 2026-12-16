@@ -13,7 +13,7 @@ impl OtPsClient {
         })
     }
 
-    /// This endpoint sends a one-time password (OTP) to the provided email and phone number for quote verification. It should be called before creating a quote request.
+    /// Sends a quote verification OTP to the provided email and phone number. The OTP remains valid for 8 hours and can be reused for multiple quote requests during that period. Requesting a new quote OTP invalidates the previous one.
     ///
     /// # Arguments
     ///
@@ -22,6 +22,32 @@ impl OtPsClient {
     /// # Returns
     ///
     /// Empty response
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use yasminaai_api::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = ApiClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .ot_ps
+    ///         .request_otp_for_quote_verification(
+    ///             &PostQuoteOtpRequest {
+    ///                 email: "someone@example.com".to_string(),
+    ///                 phone: "0501234567".to_string(),
+    ///                 owner_id: "1012345678".to_string(),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn request_otp_for_quote_verification(
         &self,
         request: &PostQuoteOtpRequest,
@@ -38,7 +64,7 @@ impl OtPsClient {
             .await
     }
 
-    /// This endpoint sends a one-time password (OTP). It should be called before issuing a policy.
+    /// Sends a separate policy issuance OTP. This OTP is valid for 15 minutes and must be submitted to POST /policies before it expires. The 8-hour quote OTP validity does not apply to policy issuance.
     ///
     /// # Arguments
     ///
@@ -47,6 +73,36 @@ impl OtPsClient {
     /// # Returns
     ///
     /// Empty response
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use yasminaai_api::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = ApiClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .ot_ps
+    ///         .request_otp_for_issuing_policy(
+    ///             &PostIssueOtpRequest {
+    ///                 email: "someone@example.com".to_string(),
+    ///                 phone: "0501234567".to_string(),
+    ///                 owner_id: "1012345678".to_string(),
+    ///                 quote_request_id: 123,
+    ///                 quote_reference_id: "550e8400-e29b-41d4-a716-446655440000".to_string(),
+    ///                 quote_price_id: "550e8400-e29b-41d4-a716-446655440001".to_string(),
+    ///                 iban: "SA0380000000608010167519".to_string(),
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn request_otp_for_issuing_policy(
         &self,
         request: &PostIssueOtpRequest,

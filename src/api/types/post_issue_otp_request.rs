@@ -20,6 +20,9 @@ pub struct PostIssueOtpRequest {
     /// Unique identifier for the quote price ID that exists inside a quote item (coming from POST /quote-requests)
     #[serde(default)]
     pub quote_price_id: String,
+    /// The customer's Saudi IBAN: SA followed by 22 alphanumeric characters, no spaces. It must be a valid Saudi IBAN (correct check digits), so made-up values are rejected. It is sent to the insurance provider with the payment OTP request and used to transfer claim settlements and refunds to the customer; the account is never charged.
+    #[serde(default)]
+    pub iban: String,
 }
 
 impl PostIssueOtpRequest {
@@ -37,6 +40,7 @@ pub struct PostIssueOtpRequestBuilder {
     quote_request_id: Option<i64>,
     quote_reference_id: Option<String>,
     quote_price_id: Option<String>,
+    iban: Option<String>,
 }
 
 impl PostIssueOtpRequestBuilder {
@@ -70,6 +74,11 @@ impl PostIssueOtpRequestBuilder {
         self
     }
 
+    pub fn iban(mut self, value: impl Into<String>) -> Self {
+        self.iban = Some(value.into());
+        self
+    }
+
     /// Consumes the builder and constructs a [`PostIssueOtpRequest`].
     /// This method will fail if any of the following fields are not set:
     /// - [`email`](PostIssueOtpRequestBuilder::email)
@@ -78,6 +87,7 @@ impl PostIssueOtpRequestBuilder {
     /// - [`quote_request_id`](PostIssueOtpRequestBuilder::quote_request_id)
     /// - [`quote_reference_id`](PostIssueOtpRequestBuilder::quote_reference_id)
     /// - [`quote_price_id`](PostIssueOtpRequestBuilder::quote_price_id)
+    /// - [`iban`](PostIssueOtpRequestBuilder::iban)
     pub fn build(self) -> Result<PostIssueOtpRequest, BuildError> {
         Ok(PostIssueOtpRequest {
             email: self
@@ -98,6 +108,7 @@ impl PostIssueOtpRequestBuilder {
             quote_price_id: self
                 .quote_price_id
                 .ok_or_else(|| BuildError::missing_field("quote_price_id"))?,
+            iban: self.iban.ok_or_else(|| BuildError::missing_field("iban"))?,
         })
     }
 }

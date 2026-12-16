@@ -8,7 +8,7 @@ pub struct PostQuoteOtpRequest {
     /// Phone number starting with 05 and containing 10 digits
     #[serde(default)]
     pub phone: String,
-    /// National ID or Iqama ID of the car owner (10 digits)
+    /// National ID or Iqama ID of the car owner (10 digits). For a company buyer, the authorized person's ID: they receive and enter the code.
     #[serde(default)]
     pub owner_id: String,
 }

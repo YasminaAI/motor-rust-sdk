@@ -1,6 +1,6 @@
 # Yasminaai Rust Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2FYasminaAI%2Fmotor-rust-sdk)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Yasminaai%2FRust)
 [![crates.io shield](https://img.shields.io/crates/v/yasminaai_api)](https://crates.io/crates/yasminaai_api)
 
 The Yasminaai Rust library provides convenient access to the Yasminaai APIs from Rust.
@@ -18,6 +18,8 @@ The Yasminaai Rust library provides convenient access to the Yasminaai APIs from
   - [Timeouts](#timeouts)
   - [Additional Headers](#additional-headers)
   - [Additional Query String Parameters](#additional-query-string-parameters)
+  - [Additional Body Properties](#additional-body-properties)
+  - [Custom Client](#custom-client)
 - [Contributing](#contributing)
 
 ## Installation
@@ -26,7 +28,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-yasminaai_api = "0.1.0"
+yasminaai_api = "0.1.1"
 ```
 
 Or install via cargo:
@@ -37,7 +39,7 @@ cargo add yasminaai_api
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/YasminaAI/motor-rust-sdk/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 
@@ -57,19 +59,28 @@ async fn main() {
         .quotes
         .request_quotes(
             &PostQuoteRequestsRequest {
-                otp: "123456".to_string(),
-                owner_id: "owner_id".to_string(),
-                phone: "phone".to_string(),
-                birthdate: NaiveDate::parse_from_str("2023-01-15", "%Y-%m-%d").unwrap(),
-                car_estimated_cost: 1.1,
-                email: None,
-                car_sequence_number: None,
+                otp: "1234".to_string(),
+                owner_id: "7001234567".to_string(),
+                authorized_person_id: Some("1012345678".to_string()),
+                email: "fleet@example.com".to_string(),
+                phone: "0500000000".to_string(),
+                car_sequence_number: Some("123456789".to_string()),
+                is_ownership_transfer: Some(false),
+                car_estimated_cost: 45000.0,
+                car_model_year: Some(2024),
+                drivers: Some(vec![PostQuoteRequestsRequestDriversItem {
+                    owner_id: "2345678901".to_string(),
+                    birthdate: NaiveDate::parse_from_str("1990-03-15", "%Y-%m-%d").unwrap(),
+                    driving_percentage: 100,
+                    ..Default::default()
+                }]),
+                birthdate: None,
                 custom_number: None,
-                is_ownership_transfer: None,
+                maker_code: None,
+                model_code: None,
+                body_type_code: None,
                 current_car_owner_id: None,
-                car_model_year: None,
                 start_date: None,
-                drivers: None,
             },
             None,
         )
@@ -186,6 +197,47 @@ let response = client.quotes.request_quotes(
     )
 )?
 .await;
+```
+
+### Additional Body Properties
+
+You can add properties to the request body using `RequestOptions`, e.g. to send fields the SDK
+doesn't model yet. Keys are sent as-is, and a property set here overrides a field of the same name.
+If the endpoint has no body, a JSON object containing only these properties is sent. Additional
+properties apply to JSON and form-urlencoded bodies; multipart (file upload) and raw bytes bodies
+are sent unchanged.
+
+```rust
+let response = client.quotes.request_quotes(
+    Some(
+        RequestOptions::new()
+            .additional_body_param("beta_feature", true)
+            .additional_body_param("metadata", serde_json::json!({ "source": "sdk" }))
+    )
+)?
+.await;
+```
+
+### Custom Client
+
+The SDK builds its own `reqwest` client by default, but you can supply your own through
+`ClientConfig.reqwest_client` (or `ApiClientBuilder::reqwest_client`) when you need control over the
+transport — custom root certificates, client certificates, proxies or connection tuning. The supplied
+client is used as-is; authentication, custom headers and retries are still applied by the SDK.
+
+```rust
+use yasminaai_api::prelude::*;
+
+let certificate = reqwest::Certificate::from_pem(&std::fs::read("ca.pem")?)?;
+let reqwest_client = reqwest::Client::builder()
+    .add_root_certificate(certificate)
+    .build()
+    .expect("Failed to build reqwest client");
+let config = ClientConfig {
+    reqwest_client: Some(reqwest_client),
+    ..Default::default()
+};
+let client = ApiClient::new(config).expect("Failed to build client");
 ```
 
 ## Contributing

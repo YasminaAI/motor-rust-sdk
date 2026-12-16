@@ -11,5 +11,7 @@
 pub mod resources;
 pub mod types;
 
-pub use resources::{ApiClient, OtPsClient, PoliciesClient, QuotesClient};
+pub use resources::{
+    ApiClient, EmbedSessionsClient, OtPsClient, PoliciesClient, QuotesClient, VehicleLookupsClient,
+};
 pub use types::*;

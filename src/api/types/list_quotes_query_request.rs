@@ -3,6 +3,9 @@ pub use crate::prelude::*;
 /// Query parameters for listQuotes
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct ListQuotesQueryRequest {
+    /// Returns only the quote requests of this owner: the `owner_id` you sent when you requested the quotes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub owner_id: Option<String>,
     /// Inclusive lower bound for quote request creation date.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub date_from: Option<NaiveDate>,
@@ -26,6 +29,7 @@ impl ListQuotesQueryRequest {
 #[derive(Clone, PartialEq, Default, Debug)]
 #[non_exhaustive]
 pub struct ListQuotesQueryRequestBuilder {
+    owner_id: Option<String>,
     date_from: Option<NaiveDate>,
     date_to: Option<NaiveDate>,
     per_page: Option<i64>,
@@ -33,6 +37,11 @@ pub struct ListQuotesQueryRequestBuilder {
 }
 
 impl ListQuotesQueryRequestBuilder {
+    pub fn owner_id(mut self, value: impl Into<String>) -> Self {
+        self.owner_id = Some(value.into());
+        self
+    }
+
     pub fn date_from(mut self, value: NaiveDate) -> Self {
         self.date_from = Some(value);
         self
@@ -56,6 +65,7 @@ impl ListQuotesQueryRequestBuilder {
     /// Consumes the builder and constructs a [`ListQuotesQueryRequest`].
     pub fn build(self) -> Result<ListQuotesQueryRequest, BuildError> {
         Ok(ListQuotesQueryRequest {
+            owner_id: self.owner_id,
             date_from: self.date_from,
             date_to: self.date_to,
             per_page: self.per_page,

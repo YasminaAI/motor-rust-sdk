@@ -22,6 +22,22 @@ impl PoliciesClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use yasminaai_api::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = ApiClient::new(config).expect("Failed to build client");
+    ///     client.policies.show_policy(1, None).await;
+    /// }
+    /// ```
     pub async fn show_policy(
         &self,
         car_policy: i64,
@@ -50,6 +66,33 @@ impl PoliciesClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use yasminaai_api::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = ApiClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .policies
+    ///         .list_policies(
+    ///             &ListPoliciesQueryRequest {
+    ///                 date_from: Some(NaiveDate::parse_from_str("2026-06-01", "%Y-%m-%d").unwrap()),
+    ///                 date_to: Some(NaiveDate::parse_from_str("2026-06-30", "%Y-%m-%d").unwrap()),
+    ///                 include_aggregates: Some(true),
+    ///                 ..Default::default()
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn list_policies(
         &self,
         request: &ListPoliciesQueryRequest,
@@ -89,6 +132,35 @@ impl PoliciesClient {
     /// # Returns
     ///
     /// JSON response from the API
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// use yasminaai_api::prelude::*;
+    ///
+    /// #[tokio::main]
+    /// async fn main() {
+    ///     let config = ClientConfig {
+    ///         token: Some("<token>".to_string()),
+    ///         ..Default::default()
+    ///     };
+    ///     let client = ApiClient::new(config).expect("Failed to build client");
+    ///     client
+    ///         .policies
+    ///         .issue_policy(
+    ///             &PostPoliciesRequest {
+    ///                 otp: "1234".to_string(),
+    ///                 quote_request_id: 123,
+    ///                 quote_reference_id: "550e8400-e29b-41d4-a716-446655440000".to_string(),
+    ///                 quote_price_id: "550e8400-e29b-41d4-a716-446655440001".to_string(),
+    ///                 benefits: None,
+    ///                 extra_fields: None,
+    ///             },
+    ///             None,
+    ///         )
+    ///         .await;
+    /// }
+    /// ```
     pub async fn issue_policy(
         &self,
         request: &PostPoliciesRequest,

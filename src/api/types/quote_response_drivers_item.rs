@@ -2,10 +2,10 @@ pub use crate::prelude::*;
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default, PartialEq, Eq, Hash)]
 pub struct QuoteResponseDriversItem {
-    /// Driver's national ID (10 digits starting with 1, 2, or 7)
+    /// Driver's national ID (starts with 1) or Iqama ID (starts with 2). Must be exactly 10 digits.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub owner_id: Option<String>,
-    /// Driver's birthdate in YYYY-MM-DD format
+    /// Driver's birthdate in YYYY-MM-DD format, echoed from the request. Hijri for a national ID (starts with 1), Gregorian for an Iqama ID (starts with 2).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub birthdate: Option<NaiveDate>,
     /// Percentage of driving for this driver (25, 50, 75, or 100)

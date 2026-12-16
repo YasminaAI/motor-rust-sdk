@@ -1,4 +1,232 @@
 # Reference
+## VehicleLookups
+<details><summary><code>client.vehicle_lookups.<a href="/src/api/resources/vehicle_lookups/client.rs">list_vehicle_makers</a>(q: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;Vec&lt;VehicleLookupItem&gt;, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns vehicle makers that have at least one model. Use the returned code when requesting a quote with a customs number.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .vehicle_lookups
+        .list_vehicle_makers(
+            &ListVehicleMakersQueryRequest {
+                q: Some("Toyota".to_string()),
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `Option<String>` — Case-insensitive English or Arabic name search. An exact numeric code is also accepted.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.vehicle_lookups.<a href="/src/api/resources/vehicle_lookups/client.rs">list_vehicle_models</a>(maker_code: Option&lt;i64&gt;, q: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;Vec&lt;VehicleLookupItem&gt;, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns models belonging to the selected maker. The model code submitted in a customs-number quote must belong to its maker code.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .vehicle_lookups
+        .list_vehicle_models(
+            &ListVehicleModelsQueryRequest {
+                maker_code: 101,
+                q: Some("Toyota".to_string()),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**maker_code:** `i64` — Maker code returned by GET /vehicle-makers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `Option<String>` — Case-insensitive English or Arabic name search. An exact numeric code is also accepted.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.vehicle_lookups.<a href="/src/api/resources/vehicle_lookups/client.rs">list_vehicle_body_types</a>(q: Option&lt;Option&lt;String&gt;&gt;) -> Result&lt;Vec&lt;VehicleLookupItem&gt;, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns body types accepted when requesting a quote with a customs number.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .vehicle_lookups
+        .list_vehicle_body_types(
+            &ListVehicleBodyTypesQueryRequest {
+                q: Some("Toyota".to_string()),
+                ..Default::default()
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**q:** `Option<String>` — Case-insensitive English or Arabic name search. An exact numeric code is also accepted.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## Quotes
 <details><summary><code>client.quotes.<a href="/src/api/resources/quotes/client.rs">show_quote</a>(id: i64) -> Result&lt;QuoteResponse, ApiError&gt;</code></summary>
 <dl>
@@ -100,7 +328,7 @@ async fn main() {
 </dl>
 </details>
 
-<details><summary><code>client.quotes.<a href="/src/api/resources/quotes/client.rs">list_quotes</a>(date_from: Option&lt;Option&lt;String&gt;&gt;, date_to: Option&lt;Option&lt;String&gt;&gt;, per_page: Option&lt;Option&lt;i64&gt;&gt;, include_aggregates: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;PaginatedQuoteResponse, ApiError&gt;</code></summary>
+<details><summary><code>client.quotes.<a href="/src/api/resources/quotes/client.rs">list_quotes</a>(owner_id: Option&lt;Option&lt;String&gt;&gt;, date_from: Option&lt;Option&lt;String&gt;&gt;, date_to: Option&lt;Option&lt;String&gt;&gt;, per_page: Option&lt;Option&lt;i64&gt;&gt;, include_aggregates: Option&lt;Option&lt;bool&gt;&gt;) -> Result&lt;PaginatedQuoteResponse, ApiError&gt;</code></summary>
 <dl>
 <dd>
 
@@ -126,6 +354,7 @@ async fn main() {
         .quotes
         .list_quotes(
             &ListQuotesQueryRequest {
+                owner_id: Some("1234567890".to_string()),
                 date_from: Some(NaiveDate::parse_from_str("2026-06-01", "%Y-%m-%d").unwrap()),
                 date_to: Some(NaiveDate::parse_from_str("2026-06-30", "%Y-%m-%d").unwrap()),
                 per_page: Some(10),
@@ -146,6 +375,14 @@ async fn main() {
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**owner_id:** `Option<String>` — Returns only the quote requests of this owner: the `owner_id` you sent when you requested the quotes.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -227,19 +464,28 @@ async fn main() {
         .quotes
         .request_quotes(
             &PostQuoteRequestsRequest {
-                otp: "123456".to_string(),
-                owner_id: "owner_id".to_string(),
-                phone: "phone".to_string(),
-                birthdate: NaiveDate::parse_from_str("2023-01-15", "%Y-%m-%d").unwrap(),
-                car_estimated_cost: 1.1,
-                email: None,
-                car_sequence_number: None,
+                otp: "1234".to_string(),
+                owner_id: "7001234567".to_string(),
+                authorized_person_id: Some("1012345678".to_string()),
+                email: "fleet@example.com".to_string(),
+                phone: "0500000000".to_string(),
+                car_sequence_number: Some("123456789".to_string()),
+                is_ownership_transfer: Some(false),
+                car_estimated_cost: 45000.0,
+                car_model_year: Some(2024),
+                drivers: Some(vec![PostQuoteRequestsRequestDriversItem {
+                    owner_id: "2345678901".to_string(),
+                    birthdate: NaiveDate::parse_from_str("1990-03-15", "%Y-%m-%d").unwrap(),
+                    driving_percentage: 100,
+                    ..Default::default()
+                }]),
+                birthdate: None,
                 custom_number: None,
-                is_ownership_transfer: None,
+                maker_code: None,
+                model_code: None,
+                body_type_code: None,
                 current_car_owner_id: None,
-                car_model_year: None,
                 start_date: None,
-                drivers: None,
             },
             None,
         )
@@ -267,7 +513,7 @@ async fn main() {
 <dl>
 <dd>
 
-**owner_id:** `String` — Owner ID must be 10 digits starting with 1, 2, or 7
+**owner_id:** `String` — The buyer's ID, 10 digits. For a person: a national ID (starts with 1 for Saudi nationals) or an Iqama ID (starts with 2 for residents). For a company (SME Motor): its Commercial Registration number (starts with 7), together with authorized_person_id and drivers.
     
 </dd>
 </dl>
@@ -275,7 +521,15 @@ async fn main() {
 <dl>
 <dd>
 
-**email:** `Option<String>` — Email address must be valid and belongs to the customer
+**authorized_person_id:** `Option<String>` — Company buyer only (owner_id starts with 7), and required then: the national ID or Iqama ID of the person authorized to act for the company, who verifies by OTP and signs. Not accepted for an individual buyer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `String` — Email address must be valid and belongs to the customer
     
 </dd>
 </dl>
@@ -291,7 +545,7 @@ async fn main() {
 <dl>
 <dd>
 
-**birthdate:** `String` — Birthdate in YYYY-MM-DD format
+**birthdate:** `Option<String>` — Individual buyer only, and required then: the owner's birthdate in YYYY-MM-DD format. For a Saudi national ID (starts with 1) give the Hijri (Umm al-Qura) date printed on the ID, for example 1409-09-14; for an Iqama ID (starts with 2) give a Gregorian date. The owner must be between 18 and 110 years old. A company buyer (owner_id starts with 7) has no birthdate: each of its drivers carries their own, and one sent for a company is ignored.
     
 </dd>
 </dl>
@@ -299,7 +553,7 @@ async fn main() {
 <dl>
 <dd>
 
-**car_sequence_number:** `Option<String>` — Car sequence number must be 8 or 9 digits
+**car_sequence_number:** `Option<String>` — Car sequence number must be 5 to 10 digits
     
 </dd>
 </dl>
@@ -307,7 +561,31 @@ async fn main() {
 <dl>
 <dd>
 
-**custom_number:** `Option<String>` — Custom car number between 1000000 and 9999999999 (for newly imported cars)
+**custom_number:** `Option<String>` — Customs card number between 100000 and 9999999999 for an imported vehicle. When provided, maker_code, model_code, and body_type_code are required, and car_sequence_number must be omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**maker_code:** `Option<i64>` — Required with custom_number. Use a code returned by GET /vehicle-makers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_code:** `Option<i64>` — Required with custom_number. Use a code returned by GET /vehicle-models for the selected maker_code.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body_type_code:** `Option<i64>` — Required with custom_number. Use a code returned by GET /vehicle-body-types.
     
 </dd>
 </dl>
@@ -323,7 +601,7 @@ async fn main() {
 <dl>
 <dd>
 
-**current_car_owner_id:** `Option<String>` — Required if is_ownership_transfer is true; 10 digits starting with 1,2,7
+**current_car_owner_id:** `Option<String>` — Required if is_ownership_transfer is true; the current owner's national ID (starts with 1) or Iqama ID (starts with 2). Must be exactly 10 digits.
     
 </dd>
 </dl>
@@ -355,7 +633,503 @@ async fn main() {
 <dl>
 <dd>
 
-**drivers:** `Option<Vec<PostQuoteRequestsRequestDriversItem>>` — List of drivers for the vehicle. When provided, the sum of all driving_percentage values must equal 100, and the owner must be included among the drivers.
+**drivers:** `Option<Vec<PostQuoteRequestsRequestDriversItem>>` — List of drivers for the vehicle, up to four. Optional for an individual buyer: when provided, the owner must be among the drivers with at least 25%; when omitted, the owner is the sole driver at 100%. Required for a company buyer (owner_id starts with 7), with at least one driver: a company cannot drive, and its authorized person is not assumed to drive, so list exactly who does. In both cases the driving_percentage values must add up to 100.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.quotes.<a href="/src/api/resources/quotes/client.rs">upload_vehicle_photos</a>(id: i64) -> Result&lt;PostQuoteRequestsIdAttachmentsResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Uploads the five vehicle photos required for comprehensive cover and registers them with the insurance provider against the selected quote. Call it before requesting the payment OTP: the provider downloads and checks every image during this call, so a photo it cannot read is rejected while the customer can still retake it, rather than after they have paid. All five are required together — a partial set is rejected. The provider keeps the first set of photos it accepts for a vehicle, so a later upload for the same vehicle still returns 200 with `already_registered: true` and leaves the registered photos as they are. The quote_price_id must belong to a comprehensive quote. In the embedded flow, photos stored with Store vehicle photos for an embed session are registered by the embed itself; you do not call this endpoint.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .quotes
+        .upload_vehicle_photos(
+            11,
+            &UploadVehiclePhotosRequest {
+                front: b"test file content".to_vec(),
+                back: b"test file content".to_vec(),
+                right: b"test file content".to_vec(),
+                left: b"test file content".to_vec(),
+                chassis: b"test file content".to_vec(),
+                quote_price_id: "quote_price_id".to_string(),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `i64` — ID of the quote request the photos belong to
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## EmbedSessions
+<details><summary><code>client.embed_sessions.<a href="/src/api/resources/embed_sessions/client.rs">create_embed_session</a>(request: PostEmbedSessionsRequest) -> Result&lt;EmbedSession, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Requests quotes and opens an embeddable session on them in one call, and returns a URL to put in an iframe or a WebView. Takes everything Request Quotes takes, plus where the session will run.
+
+The customer compares quotes, chooses add-ons, gives a payout account, uploads vehicle photos and verifies by OTP inside the embed. The issued policy and its payment link are handed back to your page or your app.
+
+To show the quotes again after the hour is up, call this again with the same payload. The quote OTP stays valid for hours, so the customer is not asked to verify twice.
+
+Register the sites and app links a session may be opened for in API Management first.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .embed_sessions
+        .create_embed_session(
+            &PostEmbedSessionsRequest {
+                otp: "1234".to_string(),
+                owner_id: "7001234567".to_string(),
+                authorized_person_id: Some("1012345678".to_string()),
+                email: "fleet@example.com".to_string(),
+                phone: "0500000000".to_string(),
+                car_sequence_number: Some("123456789".to_string()),
+                is_ownership_transfer: Some(false),
+                car_estimated_cost: 45000.0,
+                car_model_year: Some(2024),
+                drivers: Some(vec![PostEmbedSessionsRequestDriversItem {
+                    owner_id: "2345678901".to_string(),
+                    birthdate: NaiveDate::parse_from_str("1990-03-15", "%Y-%m-%d").unwrap(),
+                    driving_percentage: 100,
+                    ..Default::default()
+                }]),
+                platform: PostEmbedSessionsRequestPlatform::Web,
+                parent_origin: Some("https://www.example.com".to_string()),
+                birthdate: None,
+                custom_number: None,
+                maker_code: None,
+                model_code: None,
+                body_type_code: None,
+                current_car_owner_id: None,
+                start_date: None,
+                deep_link: None,
+                redirect_url: None,
+                locale: None,
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**otp:** `String` — The OTP received by the customer from the Request OTP API
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**owner_id:** `String` — The buyer's ID, 10 digits. For a person: a national ID (starts with 1 for Saudi nationals) or an Iqama ID (starts with 2 for residents). For a company (SME Motor): its Commercial Registration number (starts with 7), together with authorized_person_id and drivers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**authorized_person_id:** `Option<String>` — Company buyer only (owner_id starts with 7), and required then: the national ID or Iqama ID of the person authorized to act for the company, who verifies by OTP and signs. Not accepted for an individual buyer.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**email:** `String` — Email address must be valid and belongs to the customer
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**phone:** `String` — Phone number must start with 05 and be 10 digits
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**birthdate:** `Option<String>` — Individual buyer only, and required then: the owner's birthdate in YYYY-MM-DD format. For a Saudi national ID (starts with 1) give the Hijri (Umm al-Qura) date printed on the ID, for example 1409-09-14; for an Iqama ID (starts with 2) give a Gregorian date. The owner must be between 18 and 110 years old. A company buyer (owner_id starts with 7) has no birthdate: each of its drivers carries their own, and one sent for a company is ignored.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**car_sequence_number:** `Option<String>` — Car sequence number must be 5 to 10 digits
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**custom_number:** `Option<String>` — Customs card number between 100000 and 9999999999 for an imported vehicle. When provided, maker_code, model_code, and body_type_code are required, and car_sequence_number must be omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**maker_code:** `Option<i64>` — Required with custom_number. Use a code returned by GET /vehicle-makers.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**model_code:** `Option<i64>` — Required with custom_number. Use a code returned by GET /vehicle-models for the selected maker_code.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**body_type_code:** `Option<i64>` — Required with custom_number. Use a code returned by GET /vehicle-body-types.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**is_ownership_transfer:** `Option<bool>` — Indicates if the ownership is being transferred
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**current_car_owner_id:** `Option<String>` — Required if is_ownership_transfer is true; the current owner's national ID (starts with 1) or Iqama ID (starts with 2). Must be exactly 10 digits.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**car_estimated_cost:** `f64` — Estimated cost of the car
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**car_model_year:** `Option<i64>` — Car model year between 1950 and next year
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**start_date:** `Option<String>` — Desired policy start date in YYYY-MM-DD. Must be between tomorrow and 28 days from today (inclusive). The platform validates this range server-side.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**drivers:** `Option<Vec<PostEmbedSessionsRequestDriversItem>>` — List of drivers for the vehicle, up to four. Optional for an individual buyer: when provided, the owner must be among the drivers with at least 25%; when omitted, the owner is the sole driver at 100%. Required for a company buyer (owner_id starts with 7), with at least one driver: a company cannot drive, and its authorized person is not assumed to drive, so list exactly who does. In both cases the driving_percentage values must add up to 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**platform:** `PostEmbedSessionsRequestPlatform` — Where the session will run. `web` for an iframe, `webview` for a mobile app. There is no default: each one requires a different field below.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**parent_origin:** `Option<String>` — Web only, and required there. The site the iframe will sit on: scheme and domain with nothing after it. Must be one of the iframe hosts registered in API Management. Prohibited for a webview, which has no origin.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**deep_link:** `Option<String>` — WebView only, and required there. Where your app is reopened once the policy is issued, with `?yasmina_policy_id=` added. Must be one of the deep links registered in API Management. Prohibited for the web, which is handed the policy by postMessage instead.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**redirect_url:** `Option<String>` — Optional. Where the customer gets redirected once a successful purchase is made. Include policyID in a query string and it is replaced with the policy's id. Must be on one of your iframe hosts, or one of your deep links for a WebView. Left out, the customer is redirected to the Yasmina confirmation page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**locale:** `Option<PostEmbedSessionsRequestLocale>` — The language the embed opens in. Defaults to the customer's browser.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.embed_sessions.<a href="/src/api/resources/embed_sessions/client.rs">show_embed_session</a>(id: i64) -> Result&lt;GetEmbedSessionsIdResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a session you created earlier, including its URL and whether it has expired.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client.embed_sessions.show_embed_session(1, None).await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `i64` — The session id returned when it was created.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.embed_sessions.<a href="/src/api/resources/embed_sessions/client.rs">store_vehicle_photos_for_an_embed_session</a>(id: i64) -> Result&lt;PostEmbedSessionsIdPhotosResponse, ApiError&gt;</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**Embedded flow only.** If your site or app already holds the five vehicle photos comprehensive cover needs, hand them over here after opening the session and before the customer opens the embed. The customer is then not asked to upload photos inside the frame: Yasmina registers this set with the insurance provider itself, against whichever quotation the customer picks.
+
+Same files and limits as Upload vehicle photos, without a `quote_price_id`. The photos are checked and stored only; nothing is sent to the provider by this call. All five are required together, and calling it again replaces the stored set.
+
+Do not use this from a server-to-server integration: there, upload the photos against the selected quote with Upload vehicle photos.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```rust
+use yasminaai_api::prelude::*;
+
+#[tokio::main]
+async fn main() {
+    let config = ClientConfig {
+        token: Some("<token>".to_string()),
+        ..Default::default()
+    };
+    let client = ApiClient::new(config).expect("Failed to build client");
+    client
+        .embed_sessions
+        .store_vehicle_photos_for_an_embed_session(
+            1,
+            &StoreVehiclePhotosForAnEmbedSessionRequest {
+                front: b"test file content".to_vec(),
+                back: b"test file content".to_vec(),
+                right: b"test file content".to_vec(),
+                left: b"test file content".to_vec(),
+                chassis: b"test file content".to_vec(),
+            },
+            None,
+        )
+        .await;
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `i64` — The session id returned when it was created.
     
 </dd>
 </dl>
@@ -643,7 +1417,7 @@ async fn main() {
         .policies
         .issue_policy(
             &PostPoliciesRequest {
-                otp: "123456".to_string(),
+                otp: "1234".to_string(),
                 quote_request_id: 123,
                 quote_reference_id: "550e8400-e29b-41d4-a716-446655440000".to_string(),
                 quote_price_id: "550e8400-e29b-41d4-a716-446655440001".to_string(),
@@ -733,7 +1507,7 @@ async fn main() {
 <dl>
 <dd>
 
-This endpoint sends a one-time password (OTP) to the provided email and phone number for quote verification. It should be called before creating a quote request.
+Sends a quote verification OTP to the provided email and phone number. The OTP remains valid for 8 hours and can be reused for multiple quote requests during that period. Requesting a new quote OTP invalidates the previous one.
 </dd>
 </dl>
 </dd>
@@ -799,7 +1573,7 @@ async fn main() {
 <dl>
 <dd>
 
-**owner_id:** `String` — National ID or Iqama ID of the car owner (10 digits)
+**owner_id:** `String` — National ID or Iqama ID of the car owner (10 digits). For a company buyer, the authorized person's ID: they receive and enter the code.
     
 </dd>
 </dl>
@@ -823,7 +1597,7 @@ async fn main() {
 <dl>
 <dd>
 
-This endpoint sends a one-time password (OTP). It should be called before issuing a policy.
+Sends a separate policy issuance OTP. This OTP is valid for 15 minutes and must be submitted to POST /policies before it expires. The 8-hour quote OTP validity does not apply to policy issuance.
 </dd>
 </dl>
 </dd>
@@ -857,6 +1631,7 @@ async fn main() {
                 quote_request_id: 123,
                 quote_reference_id: "550e8400-e29b-41d4-a716-446655440000".to_string(),
                 quote_price_id: "550e8400-e29b-41d4-a716-446655440001".to_string(),
+                iban: "SA0380000000608010167519".to_string(),
             },
             None,
         )
@@ -917,6 +1692,14 @@ async fn main() {
 <dd>
 
 **quote_price_id:** `String` — Unique identifier for the quote price ID that exists inside a quote item (coming from POST /quote-requests)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**iban:** `String` — The customer's Saudi IBAN: SA followed by 22 alphanumeric characters, no spaces. It must be a valid Saudi IBAN (correct check digits), so made-up values are rejected. It is sent to the insurance provider with the payment OTP request and used to transfer claim settlements and refunds to the customer; the account is never charged.
     
 </dd>
 </dl>

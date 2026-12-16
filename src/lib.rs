@@ -14,7 +14,16 @@
 //!         ..Default::default()
 //!     };
 //!     let client = ApiClient::new(config).expect("Failed to build client");
-//!     client.quotes.show_quote(1, None).await;
+//!     client
+//!         .vehicle_lookups
+//!         .list_vehicle_makers(
+//!             &ListVehicleMakersQueryRequest {
+//!                 q: Some("Toyota".to_string()),
+//!                 ..Default::default()
+//!             },
+//!             None,
+//!         )
+//!         .await;
 //! }
 //! ```
 //!
